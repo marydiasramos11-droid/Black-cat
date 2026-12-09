@@ -80,6 +80,7 @@ const duracaoPassoMusical = 60 / 128 / 2;
 const duracaoAceleracaoFrenesi = 2500;
 const larguraFaixaFundo = 800;
 const velocidadeFundoNormal = larguraFaixaFundo / 3.85;
+const volumeMusica = 0.7;
 
 function carregarRecorde() {
     try {
@@ -129,7 +130,7 @@ function prepararAudio() {
         filtroMusica.Q.value = 0.6;
 
         ganhoMusica = audioCtx.createGain();
-        ganhoMusica.gain.value = 0.2;
+        ganhoMusica.gain.value = volumeMusica;
         filtroMusica.connect(ganhoMusica);
         ganhoMusica.connect(audioCtx.destination);
 
@@ -236,7 +237,7 @@ function alternarSom() {
     if (ganhoMusica && audioCtx) {
         const instante = audioCtx.currentTime;
         ganhoMusica.gain.cancelScheduledValues(instante);
-        ganhoMusica.gain.setTargetAtTime(musicaAtivada ? 0.2 : 0, instante, 0.015);
+        ganhoMusica.gain.setTargetAtTime(musicaAtivada ? volumeMusica : 0, instante, 0.015);
     }
 
     if (musicaAtivada) {
@@ -363,6 +364,22 @@ function mostrarAvisoAnimal(classeObstaculo) {
     avisoAnimal.classList.add('visivel');
 }
 
+function entrarEmTelaCheiaNoMobile() {
+    const dispositivoMovel = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    if (!dispositivoMovel) return;
+
+    document.body.classList.add('tela-cheia-mobile');
+
+    if (typeof background.requestFullscreen !== 'function') {
+        console.warn('Este navegador não oferece suporte à tela cheia por API; usando o modo de tela cheia visual.');
+        return;
+    }
+
+    background.requestFullscreen().catch((error) => {
+        console.error('Não foi possível ativar a tela cheia; usando o modo de tela cheia visual.', error);
+    });
+}
+
 function startGame() {
     isGameStart = true
     jogoEncerrado = false;
@@ -384,6 +401,7 @@ function startGame() {
 
     atualizarPlacar();
     document.getElementById('background').style.display = 'block';
+    entrarEmTelaCheiaNoMobile();
     document.getElementById('inicio').style.display = 'none';
     telaGameOver.style.display = 'none';
     iniciarAnimacaoFundo();
@@ -547,5 +565,10 @@ function createObstaculo() {
 
 background.addEventListener('pointerdown', handleGamePointerDown);
 document.addEventListener('keydown', handleKeyUp);
+document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) {
+        document.body.classList.remove('tela-cheia-mobile');
+    }
+});
 atualizarBotaoSom();
 
