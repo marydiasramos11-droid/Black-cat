@@ -43,6 +43,7 @@ let gatosBrancosPretosCriados = 0;
 let calopsitasBrancasCriadas = 0;
 let animaisAleatoriosCriados = 0;
 let obstaculoTimeout = null;
+const intervalosObstaculos = new Map();
 let gatoLeft = gatoLeftInicial;
 let jumpAnimationId = null;
 let backgroundAnimationId = null;
@@ -365,6 +366,24 @@ function mostrarAvisoAnimal(classeObstaculo) {
     avisoAnimal.classList.add('visivel');
 }
 
+function limparObstaculos() {
+    clearTimeout(obstaculoTimeout);
+    obstaculoTimeout = null;
+
+    intervalosObstaculos.forEach((obstaculo, intervalo) => {
+        clearInterval(intervalo);
+        if (obstaculo.parentElement === background) {
+            background.removeChild(obstaculo);
+        }
+    });
+    intervalosObstaculos.clear();
+}
+
+function limparIntervaloObstaculo(intervalo) {
+    clearInterval(intervalo);
+    intervalosObstaculos.delete(intervalo);
+}
+
 function entrarEmTelaCheiaNoMobile() {
     const dispositivoMovel = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
     if (!dispositivoMovel) return;
@@ -381,9 +400,26 @@ function entrarEmTelaCheiaNoMobile() {
     });
 }
 
-function startGame() {
+function startGame(solicitarTelaCheia = true) {
+    limparObstaculos();
+    if (backgroundAnimationId !== null) {
+        cancelAnimationFrame(backgroundAnimationId);
+        backgroundAnimationId = null;
+    }
+    if (jumpAnimationId !== null) {
+        cancelAnimationFrame(jumpAnimationId);
+        jumpAnimationId = null;
+    }
+
     isGameStart = true
     jogoEncerrado = false;
+    isJumping = false;
+    position = 0;
+    gatoLeft = gatoLeftInicial;
+    gato.style.bottom = '0px';
+    gato.style.left = gatoLeftInicial + 'px';
+    gato.style.transform = 'none';
+    gato.style.transition = '';
     pulos = 0;
     viraLatasCriados = 0;
     pinschersCriados = 0;
@@ -403,7 +439,9 @@ function startGame() {
     atualizarPlacar();
     gameShell.classList.add('ativo');
     background.style.display = 'block';
-    entrarEmTelaCheiaNoMobile();
+    if (solicitarTelaCheia) {
+        entrarEmTelaCheiaNoMobile();
+    }
     document.getElementById('inicio').style.display = 'none';
     telaGameOver.style.display = 'none';
     iniciarAnimacaoFundo();
@@ -421,7 +459,7 @@ function ativarGameOver() {
         cancelAnimationFrame(jumpAnimationId);
         jumpAnimationId = null;
     }
-    clearTimeout(obstaculoTimeout);
+    limparObstaculos();
     pararMusica();
 
     if (textoPontuacao) {
@@ -432,7 +470,7 @@ function ativarGameOver() {
 }
 
 function reiniciarJogo() {
-    location.reload();
+    startGame(false);
 }
 
 
@@ -513,7 +551,7 @@ function createObstaculo() {
 
         let leftInterval = setInterval(() => {
             if (jogoEncerrado) {
-                clearInterval(leftInterval);
+                limparIntervaloObstaculo(leftInterval);
                 return;
             }
 
@@ -535,7 +573,7 @@ function createObstaculo() {
             }
 
             if (encostouNaHorizontal && encostouNaAltura) {
-                clearInterval(leftInterval);
+                limparIntervaloObstaculo(leftInterval);
                 if (obstaculo.parentElement === background) {
                     background.removeChild(obstaculo);
                 }
@@ -548,7 +586,7 @@ function createObstaculo() {
                 atualizarPlacar();
 
             } else if (obstaculoPosition < -larguraObstaculo) {
-                clearInterval(leftInterval);
+                limparIntervaloObstaculo(leftInterval);
                 if (obstaculo.parentElement === background) {
                     background.removeChild(obstaculo);
                 }
@@ -558,6 +596,7 @@ function createObstaculo() {
                 obstaculo.style.left = obstaculoPosition + 'px';
             }
         }, 20);
+        intervalosObstaculos.set(leftInterval, obstaculo);
 
         obstaculoTimeout = setTimeout(createObstaculo, tempoAleatorio);
     }
