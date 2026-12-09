@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="imagens/favicon-32x32.png" type="image/x-icon">
+    <title>black cat</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" charset="UTF-8" defer></script>
+    <!----<link rel="script.js" href="script.js">-->
+</head>
+
+<body>
+    <div class="inicio" id="inicio">
+        <img src="imagens/Gemini_capa.jpg" alt="teste" class="startGame">
+        <button class="btn-play" onclick="startGame()">Play</button>
+    </div>
+
+    <div class="background" id="background">
+        <div class="camada-cidade cidade1"></div>
+
+        <button id="botaoSom" class="botao-som" type="button" aria-label="Desativar música"
+            aria-pressed="true" onclick="alternarSom()">🔊</button>
+        <button id="botaoPular" class="botao-pular" type="button" aria-label="Pular">↑ Pular</button>
+
+        <div class="gato"></div>
+        <div id="avisoAnimal" class="aviso-animal" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="capa"></div>
+
+        <div id="gameOver" class="gameOver">
+            <img src="imagens/Gemini_Image_game_over.jpg" alt="Game Over">
+            <p id="pontuacaoFinal" class="pontuacaoFinal">0 pontos</p>
+            <button onclick="reiniciarJogo()">Play again</button>
+        </div>
+
+        <div id="placar" class="placar">
+            <div class="linha-placar">
+                <span>Pontos:</span>
+                <span id="valorPlacar">0</span>
+            </div>
+            <div class="linha-placar">
+                <span>Recorde:</span>
+                <span id="valorRecorde">0</span>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+</html>

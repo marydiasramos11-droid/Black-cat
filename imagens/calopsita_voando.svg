@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="32" viewBox="0 0 96 32" shape-rendering="crispEdges">
+  <defs>
+    <g id="corpo">
+      <path fill="#342b22" d="M34 16h5v-2h3v-2h3v-2h2v5h-2v3h-3v3h-4v3h-4z"/>
+      <path fill="#e6bf38" d="M35 17h4v-2h4v-2h2v3h-2v3h-3v3h-4z"/>
+      <path fill="#342b22" d="M15 16h3v-4h4v-2h13v2h4v3h3v7h-3v3h-6v2H22v-2h-4v-3h-3z"/>
+      <path fill="#f3d54b" d="M17 16h2v-3h4v-2h12v2h4v3h2v5h-3v3h-6v2H23v-2h-4v-3h-2z"/>
+      <path fill="#342b22" d="M7 10h10v2h3v6h-3v2H9v-2H6v-2H3v-2h3v-3h1z"/>
+      <path fill="#f3d54b" d="M8 11h8v2h2v4h-2v2h-6v-2H7v-2H5v-1h2v-3h1z"/>
+      <path fill="#e98b39" d="M10 15h3v3h-3z"/>
+      <path fill="#342b22" d="M3 14h4v3H3l-2-1z"/>
+      <path fill="#e6bf38" d="M9 10V7h2V5h2v3h2V6h2v4h-2v2h-5V10z"/>
+      <rect x="13" y="12" width="2" height="2" fill="#17181a"/>
+      <rect x="13" y="12" width="1" height="1" fill="#ffffff"/>
+      <path fill="#342b22" d="M22 27h3v2h-1v2h-2v-2h-2v-1h2zM31 27h3v2h-1v2h-2v-2h-2v-1h2z"/>
+    </g>
+    <g id="asaCima">
+      <path fill="#342b22" d="M17 17h3v-4h3v-4h3V6h4v4h3v3h3v4h3v4h-4v-2h-4v2h-4v-2h-4v2h-4v-2h-2z"/>
+      <path fill="#7b8289" d="M19 17h3v-4h3v-4h3v4h3v3h3v3h-4v-2h-4v2h-4v-2h-3z"/>
+      <rect x="24" y="13" width="3" height="2" fill="#d2b63f"/>
+      <rect x="31" y="16" width="3" height="2" fill="#d2b63f"/>
+    </g>
+    <g id="asaBaixo">
+      <path fill="#342b22" d="M18 16h4v3h4v3h4v2h5v3h-4v2h-4v-2h-4v-3h-4v-3h-3v-3h2z"/>
+      <path fill="#7b8289" d="M19 17h3v3h4v3h4v2h4v2h-4v-2h-4v-3h-4v-3h-3z"/>
+      <rect x="23" y="21" width="3" height="2" fill="#d2b63f"/>
+      <rect x="30" y="25" width="3" height="2" fill="#d2b63f"/>
+    </g>
+  </defs>
+  <g>
+    <use href="#corpo"/>
+    <use href="#asaCima"/>
+  </g>
+  <g transform="translate(48 0)">
+    <use href="#corpo"/>
+    <use href="#asaBaixo"/>
+  </g>
+</svg>
