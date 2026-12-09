@@ -17,34 +17,35 @@
         <button class="btn-play" onclick="startGame()">Play</button>
     </div>
 
-    <div class="background" id="background">
-        <div class="camada-cidade cidade1"></div>
+    <div class="game-shell" id="gameShell">
+        <div class="background" id="background">
+            <div class="camada-cidade cidade1"></div>
 
-        <button id="botaoSom" class="botao-som" type="button" aria-label="Desativar música"
-            aria-pressed="true" onclick="alternarSom()">🔊</button>
-        <button id="botaoPular" class="botao-pular" type="button" aria-label="Pular">↑ Pular</button>
+            <button id="botaoSom" class="botao-som" type="button" aria-label="Desativar música"
+                aria-pressed="true" onclick="alternarSom()">🔊</button>
+            <button id="botaoPular" class="botao-pular" type="button" aria-label="Pular">↑ Pular</button>
 
-        <div class="gato"></div>
-        <div id="avisoAnimal" class="aviso-animal" role="status" aria-live="polite" aria-atomic="true"></div>
-        <div class="capa"></div>
+            <div class="gato"></div>
+            <div id="avisoAnimal" class="aviso-animal" role="status" aria-live="polite" aria-atomic="true"></div>
+            <div class="capa"></div>
 
-        <div id="gameOver" class="gameOver">
-            <img src="imagens/Gemini_Image_game_over.jpg" alt="Game Over">
-            <p id="pontuacaoFinal" class="pontuacaoFinal">0 pontos</p>
-            <button onclick="reiniciarJogo()">Play again</button>
-        </div>
-
-        <div id="placar" class="placar">
-            <div class="linha-placar">
-                <span>Pontos:</span>
-                <span id="valorPlacar">0</span>
+            <div id="gameOver" class="gameOver">
+                <img src="imagens/Gemini_Image_game_over.jpg" alt="Game Over">
+                <p id="pontuacaoFinal" class="pontuacaoFinal">0 pontos</p>
+                <button onclick="reiniciarJogo()">Play again</button>
             </div>
-            <div class="linha-placar">
-                <span>Recorde:</span>
-                <span id="valorRecorde">0</span>
+
+            <div id="placar" class="placar">
+                <div class="linha-placar">
+                    <span>Pontos:</span>
+                    <span id="valorPlacar">0</span>
+                </div>
+                <div class="linha-placar">
+                    <span>Recorde:</span>
+                    <span id="valorRecorde">0</span>
+                </div>
             </div>
         </div>
-
     </div>
 </body>
 

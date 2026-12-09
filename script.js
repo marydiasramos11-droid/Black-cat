@@ -1,5 +1,6 @@
 const gato = document.querySelector(`.gato`);
 const background = document.querySelector(`.background`);
+const gameShell = document.getElementById('gameShell');
 const telaGameOver = document.getElementById('gameOver');
 const elementoPlacar = document.getElementById('placar');
 const botaoSom = document.getElementById('botaoSom');
@@ -170,7 +171,7 @@ function tocarChimbal(inicio) {
     fonte.buffer = ruidoMusica;
     filtro.type = 'highpass';
     filtro.frequency.value = 5000;
-    ganho.gain.setValueAtTime(0.03, inicio);
+    ganho.gain.setValueAtTime(0.08, inicio);
     ganho.gain.exponentialRampToValueAtTime(0.0001, inicio + 0.04);
     fonte.connect(filtro);
     filtro.connect(ganho);
@@ -183,12 +184,12 @@ function tocarNota(indice, inicio) {
     const nota = notasMusica[indice];
 
     if (nota) {
-        tocarTom(nota, inicio, 0.2, 'square', 0.07);
-        tocarTom(nota / 2, inicio, 0.22, 'triangle', 0.035);
+        tocarTom(nota, inicio, 0.2, 'square', 0.22);
+        tocarTom(nota / 2, inicio, 0.22, 'triangle', 0.11);
     }
 
     if (notasBaixo[indice]) {
-        tocarTom(notasBaixo[indice], inicio, 0.34, 'triangle', 0.08);
+        tocarTom(notasBaixo[indice], inicio, 0.34, 'triangle', 0.23);
     }
 
     if (indice % 2 === 1) {
@@ -370,12 +371,12 @@ function entrarEmTelaCheiaNoMobile() {
 
     document.body.classList.add('tela-cheia-mobile');
 
-    if (typeof background.requestFullscreen !== 'function') {
+    if (typeof gameShell.requestFullscreen !== 'function') {
         console.warn('Este navegador não oferece suporte à tela cheia por API; usando o modo de tela cheia visual.');
         return;
     }
 
-    background.requestFullscreen().catch((error) => {
+    gameShell.requestFullscreen().catch((error) => {
         console.error('Não foi possível ativar a tela cheia; usando o modo de tela cheia visual.', error);
     });
 }
@@ -400,7 +401,8 @@ function startGame() {
     background.style.backgroundPositionX = '0px';
 
     atualizarPlacar();
-    document.getElementById('background').style.display = 'block';
+    gameShell.classList.add('ativo');
+    background.style.display = 'block';
     entrarEmTelaCheiaNoMobile();
     document.getElementById('inicio').style.display = 'none';
     telaGameOver.style.display = 'none';
