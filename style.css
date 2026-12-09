@@ -390,3 +390,21 @@ body {
         min-height: 44px;
     }
 }
+
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+    body {
+        padding: 8px;
+    }
+
+    .botao-pular {
+        display: flex;
+    }
+
+    .background {
+        width: 100%;
+        max-width: none;
+        height: calc(100vh - 16px);
+        height: calc(100dvh - 16px);
+        min-height: 0;
+    }
+}
